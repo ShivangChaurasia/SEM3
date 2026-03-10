@@ -1,0 +1,17 @@
+# Large Files and Installers
+WorkStation/*.iso
+WorkStation/*.exe
+WorkStation/*.7z
+WorkStation/*.zip
+WorkStation/*.msi
+WorkStation/ubuntu-*
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# General archive files
+*.zip
+*.7z
+*.rar
+*.iso

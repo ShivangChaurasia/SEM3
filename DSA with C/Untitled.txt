@@ -1,0 +1,719 @@
+// Online C compiler to run C program online
+#include <stdio.h>
+#include<stdlib.h>
+
+struct Node{
+    int data;
+    struct Node* next;
+};
+
+struct Node* createNode(int data){
+    struct Node* newNode= (struct Node*)malloc(sizeof(struct Node));
+    newNode->data=data;
+    newNode->next=NULL;
+}
+
+void insertAtbeg(struct Node** head, int data){
+    struct Node* newNode=createNode(data);
+    if(*head==NULL){
+        *head=newNode;
+    }
+    else{
+        newNode->next=*head;
+        *head=newNode;
+    }
+}
+
+void insertAtEnd(struct Node** head, int data){
+    
+    struct Node* newNode=createNode(data);
+    struct Node* temp=*head;
+    if(*head==NULL){
+        *head=newNode;
+    }
+    else{
+        while(temp->next!=NULL){
+            temp=temp->next;
+        }
+        if(temp->next==NULL){
+            temp->next=newNode;
+        }
+    }
+}
+void insertAtmid(struct Node** head, int data, int pos){
+    struct Node* newNode = createNode(data);
+    struct Node* temp=*head;
+    if(*head==NULL){
+        *head=newNode;
+    }
+    else{
+        int i=1;
+        while(i<pos-1 && temp->next!=NULL){
+            temp=temp->next;
+            i++;
+        }
+        newNode->next=temp->next;
+        temp->next=newNode;
+        
+    }
+}
+
+void deletion(struct Node** head, int pos){
+    
+    struct Node* temp= *head;
+    struct Node* prev= NULL;
+    if(*head==NULL){
+        printf("Empty LL");
+        return;
+    }
+    if(pos==1){
+        *head=temp->next;
+        free(temp);
+        return;
+    }
+    else{
+        int i=1;
+        while(i<pos && temp->next!=NULL){
+            prev=temp;
+            temp=temp->next;
+            i++;
+        }
+        prev->next=temp->next;
+        free(temp);
+    }
+    
+}
+
+
+
+void display(struct Node* head){
+    struct Node* temp=head;
+    while(temp!=NULL){
+        printf("%d ",temp->data);
+        temp = temp->next;
+    }
+    printf("\n");
+}
+
+
+int main(){
+    struct Node* head=NULL;
+    insertAtbeg(&head,10);
+    insertAtbeg(&head,20);
+    insertAtbeg(&head,30);
+    insertAtbeg(&head,40);
+    insertAtEnd(&head,50);
+    insertAtEnd(&head,60);
+    insertAtEnd(&head,70);
+    insertAtmid(&head,80,5);
+    insertAtmid(&head,90,9);
+    printf("LL before deletion: ");
+    display(head);
+    deletion(&head,4);
+    printf("LL after deletion: ");
+    display(head);
+    deletion(&head,1);
+    printf("LL after deletion: ");
+    display(head);
+    deletion(&head,7);
+    printf("LL after deletion: ");
+    display(head);
+    
+    
+    
+}
+
+
+==================================================================================================================================
+===============================================================================================================================
+
+#include<stdio.h>
+#include<stdlib.h>
+
+struct Node{
+    int data;
+    struct Node* next;
+    struct Node* prev;
+};
+
+struct Node* createNode(int data){
+    struct Node* newNode=(struct Node*)malloc(sizeof(struct Node));
+    newNode->data=data;
+    newNode->next=NULL;
+    newNode->prev=NULL;
+    return newNode;
+}
+
+
+void insertAtbeg(struct Node** head, int data){
+    struct Node* newNode=createNode(data);
+    if(*head==NULL){
+        *head=newNode;
+    }
+    else{
+        newNode->next=*head;
+        (*head)->prev=newNode;
+        *head=newNode;
+    }
+}
+void insertAtany(struct Node** head, int data, int pos){
+    struct Node* newNode=createNode(data);
+    struct Node* temp=*head;
+    if(*head==NULL){
+        *head=newNode;
+    }
+    if(pos==1){
+        newNode->next=*head;
+        (*head)->prev=newNode;
+        *head=newNode;
+    }
+    else{
+        int i=1;
+        while(i<pos-1 && temp->next!=NULL){
+            temp=temp->next;
+            i++;
+        }
+        newNode->next=temp->next;
+        if(temp->next!=NULL){
+            temp->next->prev=newNode;
+        }
+        temp->next=newNode;
+        newNode->prev=temp;
+    }
+    
+    
+}
+
+void foreTrav(struct Node* head){
+    struct Node* temp=head;
+    while(temp!=NULL){
+        printf("%d ",temp->data);
+        temp=temp->next;
+    }
+    printf("\n");
+}
+
+void hindTrav(struct Node* tail){
+    while(tail->next!=NULL){
+        tail=tail->next;
+    }
+    struct Node* temp=tail;
+    while(temp!=NULL){
+        printf("%d ",temp->data);
+        temp=temp->prev;
+    }
+    
+}
+
+int main(){
+    struct Node* head=NULL;
+    insertAtbeg(&head,10);
+    insertAtbeg(&head,20);
+    insertAtbeg(&head,30);
+    insertAtbeg(&head,40);
+    insertAtany(&head,50,3);
+    insertAtany(&head,60,5);
+    printf("forward: ");
+    foreTrav(head);
+    printf("reverse: ");
+    hindTrav(head);
+    
+}
+
+============================================================================================================================================================
+==================================================================================================================================================================
+
+
+#include<stdio.h>
+#include<stdlib.h>
+struct Stack{
+    int data;
+    struct Stack* next;
+};
+
+
+void push(struct Stack** top, int data){
+    struct Stack* newStack=(struct Stack*)malloc(sizeof(struct Stack));
+    newStack->data=data;
+    newStack->next=*top;
+    *top=newStack;
+}
+
+void pop(struct Stack** top){
+    if(*top==NULL){
+        printf("Empty");
+        return;
+    }
+    struct Stack* temp=*top;
+    int poppedElement=temp->data;
+    *top=temp->next;
+    free(temp);
+    printf("\nPopped Element: %d ",poppedElement);
+}
+
+void peek(struct Stack* top){
+    if(top==NULL){
+        printf("Empty\n");
+        return;
+    }
+    printf("\nData at top: %d ",top->data);
+}
+
+void display(struct Stack* top){
+    struct Stack* temp= top;
+    while(temp!=NULL){
+        printf("%d ",temp->data);
+        temp=temp->next;
+    }
+}
+
+int main(){
+    struct Stack* top=NULL;
+    push(&top,10);
+    push(&top,20);
+    push(&top,30);
+    push(&top,40);
+    push(&top,50);
+    printf("after pushing: ");
+    display(top);
+    pop(&top);
+    pop(&top);
+
+    peek(top);
+    printf("\nafter poping: ");
+    display(top);
+}
+
+=====================================================================================================================================================================
+===================================================================================================================================================================
+
+
+// Online C compiler to run C program online
+#include <stdio.h>
+#include<stdlib.h>
+#define s 100
+
+struct stack{
+    int top;
+    int arr[s];
+};
+void initialiseStack(struct stack* point){
+    
+    point->top=-1;
+}
+int isEmpty(struct stack* point){
+    return point->top==-1;
+}
+int isFull(struct stack* point){
+    return point->top==s-1;
+}
+
+void push(struct stack* point, int val){
+    if(isFull(point)){
+        printf("Full\n");
+        return;
+    }
+    else{
+        point->arr[++point->top]=val;
+    }
+}
+int pop(struct stack* point){
+    if(isEmpty(point)){
+        printf("Empty\n");
+        return -1;
+    }
+    else{
+        printf("\nElement to be pooped: %d ",point->arr[point->top]);
+        return point->arr[point->top--];
+    }
+}
+
+int peek(struct stack* point){
+    if(isEmpty(point)){
+        printf("Empty\n");
+        return -1;
+    }
+    else{
+        printf("\nElement at top: %d",point->arr[point->top]);
+    }
+}
+
+void display(struct stack* point){
+    struct stack* temp=point;
+    if(isEmpty(point)){
+        printf("Empty\n");
+        return;
+    }
+    else{
+        for(int i=point->top;i>=0;i--){
+            printf("%d ",point->arr[i]);
+        }
+    }
+}
+
+int main() {
+    struct stack* point=(struct stack*)malloc(sizeof(struct stack));
+    initialiseStack(point);
+    push(point,10);
+    push(point,20);
+    push(point,30);
+    push(point,40);
+    push(point,50);
+    printf("After Pushing: ");
+    display(point);
+    
+    pop(point);
+    pop(point);
+    
+    peek(point);
+    printf("\nAfter Poping: ");
+    display(point);
+    
+    
+    return 0;
+}
+
+======================================================================================================================================================
+
+
+
+// Online C compiler to run C program online
+#include <stdio.h>
+
+void swap(int *a, int *b){
+    int temp=*a;
+    *a=*b;
+    *b=temp;
+}
+
+
+void maxheapify(int arr[], int s, int i){
+    
+    int largest=i;
+    int left=2*i+1;
+    int right= 2*i+2;
+    
+    if(left<s && arr[left]>arr[largest]){
+        largest=left;
+    }
+    if(right<s && arr[right]>arr[largest]){
+        largest=right;
+    }
+    if(largest!=i){
+        swap(&arr[largest],&arr[i]);
+        maxheapify(arr,s,largest);
+    }
+    
+}
+void minheapify(int arr[], int s, int i){
+    
+    int smallest=i;
+    int left=2*i+1;
+    int right= 2*i+2;
+    
+    if(left<s && arr[left]<arr[smallest]){
+        smallest=left;
+    }
+    if(right<s && arr[right]<arr[smallest]){
+        smallest=right;
+    }
+    if(smallest!=i){
+        swap(&arr[smallest],&arr[i]);
+        minheapify(arr,s,smallest);
+    }
+    
+}
+
+void buildmaxHeap(int arr[], int s){
+    for(int i=(s/2)-1;i>=0;i--){
+        maxheapify(arr,s,i);
+    }
+}
+void buildminHeap(int arr[], int s){
+    for(int i=(s/2)-1;i>=0;i--){
+        minheapify(arr,s,i);
+    }
+}
+
+void insert(int arr[], int *s, int val){
+    int i=*s;
+    arr[i]=val;
+    (*s)++;
+    while(i>0){
+        int parent=(i-1)/2;
+        if(arr[parent]<arr[i]){
+            swap(&arr[parent],&arr[i]);
+            i=parent;
+        }
+        else{
+            return;
+        }
+    }
+}
+
+void deleteRoot(int arr[],int *s){
+    
+    if(*s<=0){
+        printf("Empty\n");
+        return;
+    }
+    
+    buildmaxHeap(arr,*s);
+    
+    swap(&arr[0],&arr[*s-1]);
+    (*s)--;
+    maxheapify(arr,*s,0);
+}
+
+void heapSort(int arr[], int n){
+    buildmaxHeap(arr,n);
+    for(int i=n-1;i>=1;i--){
+        swap(&arr[0],&arr[i]);
+        n--;
+        maxheapify(arr,i,0);
+    }
+}
+
+void display(int arr[], int s) {
+    for (int i = 0; i < s; i++) {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+}
+
+
+int main() {
+        int arr[100];
+    int size = 0;
+
+    insert(arr, &size, 10);
+    insert(arr, &size, 20);
+    insert(arr, &size, 5);
+    insert(arr, &size, 30);
+    insert(arr, &size, 25);
+
+    printf("Heap after insertions: ");
+    display(arr, size);
+
+    heapSort(arr, size);
+    printf("Array after heap sort: ");
+    display(arr, size);
+    
+    printf("Deletion: ");
+    deleteRoot(arr,&size);
+    display(arr, size);
+    
+    
+    return 0;
+}
+
+
+============================================================================================================================================================
+
+
+
+// Online C compiler to run C program online
+#include <stdio.h>
+
+void swap(int *a, int *b){
+    int temp=*a;
+    *a = *b;
+    *b = temp;
+}
+
+void maxheapify(int arr[], int s, int i){
+    int largest=i;
+    int left=2*i+1;
+    int right=2*i+2;
+    
+    if(left<s && arr[left]> arr[largest]){
+        largest=left;
+    }
+    if(right<s && arr[right]>arr[largest]){
+        largest=right;
+    }
+    if(largest!=i){
+        swap(&arr[largest],&arr[i]);
+        maxheapify(arr,s,largest);
+    }
+}
+
+void buildmaxHeap(int arr[], int s){
+    for(int i=(s/2)-1;i>=0;i--){
+        maxheapify(arr,s,i);
+    }
+}
+
+void insert(int arr[], int *s, int val){
+    int i=*s;
+    arr[i]=val;
+    (*s)++;
+    while(i>0){
+        int parent=(i-1)/2;
+        if(arr[parent]<arr[i]){
+            swap(&arr[parent],&arr[i]);
+            i=parent;
+        }
+        else{
+            return;
+        }
+    }
+}
+
+void deleteRoot(int arr[], int *s){
+    if(*s<=0){
+        printf("Empty\n");
+        return;
+    }
+    swap(&arr[0],&arr[*s-1]);
+    (*s)--;
+    maxheapify(arr,*s,0);
+}
+
+void heapSort(int arr[], int n){
+    buildmaxHeap(arr,n);
+    
+    for(int i=n-1;i>=1;i--){
+        swap(&arr[0],&arr[i]);
+        maxheapify(arr,i,0);
+    }
+}
+
+void display(int arr[], int s) {
+    for (int i = 0; i < s; i++) {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+}
+
+
+int main() {
+        int arr[100];
+    int size = 0;
+
+    insert(arr, &size, 10);
+    insert(arr, &size, 20);
+    insert(arr, &size, 5);
+    insert(arr, &size, 30);
+    insert(arr, &size, 25);
+
+    printf("Heap after insertions: ");
+    display(arr, size);
+
+    heapSort(arr, size);
+    printf("Array after heap sort: ");
+    display(arr, size);
+    
+    printf("Deletion: ");
+    deleteRoot(arr,&size);
+    display(arr, size);
+    
+    
+    return 0;
+}
+
+
+
+=============================================================================================================================================================================
+
+
+#include<stdio.h>
+#define max 100
+
+void warshall(int graph[max][max], int n){
+    int reach[max][max];
+    
+    for(int i=0;i<n;i++){
+        for(int j=0;j<n;j++){
+            reach[i][j]=graph[i][j];
+        }
+    }
+    
+    for(int k=0;k<n;k++){
+        for(int i=0;i<n;i++){
+            for(int j=0;j<n;j++){
+                reach[i][j]=reach[i][j] || reach[i][k] && reach[k][j];
+            }
+        }
+    }
+    
+    printf("Transitive closure matrix: \n");
+    
+    for(int i=0;i<n;i++){
+        for(int j=0;j<n;j++){
+            printf("%d ", reach[i][j]);
+        }
+        printf("\n");
+    }
+}
+
+int main() {
+    // Example graph represented as an adjacency matrix
+    // 0 -> no edge, 1 -> edge exists
+    int graph[max][max] = {
+        {0, 1, 0, 0},
+        {0, 0, 1, 1},
+        {0, 0, 0, 0},
+        {1, 0, 0, 0}
+    };
+
+    int n = 4;  // number of vertices
+
+    warshall(graph, n);
+
+    return 0;
+}
+
+
+================================================================================================================================
+=
+
+
+
+
+
+
+// Online C compiler to run C program online
+#include <stdio.h>
+#define max 100
+#define inf 9999
+
+void floydWar(int graph[max][max], int n){
+    int reach[max][max];
+    for(int i=0;i<n;i++){
+        for(int j=0;j<n;j++){
+            reach[i][j]=graph[i][j];
+        }
+    }
+    
+    for(int k=0;k<n;k++){
+        for(int i=0;i<n;i++){
+            for(int j=0;j<n;j++){
+                if(reach[i][k]!=inf && reach[k][j]!=inf && reach[i][k] + reach[k][j] < reach[i][j]){
+                    reach[i][j]=reach[i][k]+reach[k][j];
+                }
+                
+            }
+        }
+    }
+    
+    printf("Transitive Closure matrix by Floyd: \n");
+    for(int i=0;i<n;i++){
+        for(int j=0; j<n;j++){
+            if(reach[i][j]==inf){
+                printf("INF ");
+            }
+            else{
+                printf("%d ", reach[i][j]);
+            }
+        }
+        printf("\n");
+    }
+    
+}
+
+
+===============================================================================================================================================
+
+
+
